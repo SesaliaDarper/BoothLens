@@ -298,7 +298,7 @@ internal sealed class LauncherWindow : Form
             core.NavigationCompleted -= Navigated;
             if (!success) throw new IOException("桌面界面加载失败，请检查服务日志。");
             var loadedUi = await core.ExecuteScriptAsync("document.documentElement.dataset.uiVersion || ''");
-            if (loadedUi != "\"local-import-v2\"") throw new IOException("服务界面版本与启动器不一致，请退出旧服务后重新打开；已保留日志，避免继续显示旧版导入限制。");
+            if (loadedUi != "\"category-sidebar-v1\"") throw new IOException("服务界面版本与启动器不一致，请退出旧服务后重新打开；已保留日志，避免继续显示旧版导入限制。");
             webReady = true; diagnostics.Visible = false; web.Visible = true; web.BringToFront();
         }
         catch (WebView2RuntimeNotFoundException)

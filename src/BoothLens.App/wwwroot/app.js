@@ -10,7 +10,7 @@ const state = {
   cache: new Map(), requests: { library: 0, files: 0 }
 };
 const titles = { library: '资源库', files: '扫描整理', catalog: '已保存商品', discover: 'BOOTH 搜索', jobs: '导入记录', settings: '设置' };
-document.documentElement.dataset.uiVersion = 'local-import-v2';
+document.documentElement.dataset.uiVersion = 'category-sidebar-v1';
 const statusNames = { bound: '已绑定', auto: '已匹配', manual: '手动绑定', confirmed: '已确认', review: '待确认', unknown: '未匹配', failed: '识别失败', error: '识别失败', running: '识别中', pending: '待识别', ignored: '已忽略' };
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
 function button(text, fn, cls = 'button subtle') { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', () => Promise.resolve().then(fn).catch(noticeError)); return b; }
@@ -170,7 +170,7 @@ function isContainer(f) {
   const kind = String(f.kind || '').toLowerCase();
   return ['folder', 'directory', 'dir', 'archive', 'zip', '7z', 'rar', 'unitypackage', 'container', 'package'].includes(kind) || /\.(unitypackage|zip|7z|rar|tar|tgz|gz)$/i.test(f.path || f.name || '');
 }
-function categoryOf(f) { return (Array.isArray(f.category) ? f.category.join('/') : String(f.category || '未分类')).split(/[\\/]+/).filter(Boolean).join(' / '); }
+function categoryOf(f) { return (Array.isArray(f.category) ? f.category.join('/') : String(f.category || '未分类')).split(/[\\/]+/).map(part => part.trim()).filter(Boolean).join(' / '); }
 function statusBadge(f) { const text = f.error ? '识别失败' : statusNames[f.status] || statusNames[f.recognitionState] || (isBound(f) ? '已绑定' : '未匹配'); return el('span', `badge ${f.error ? 'bad' : isBound(f) ? 'good' : 'warn'}`, text); }
 async function fetchResources(config, force) {
   const key = JSON.stringify([config.query, config.status]);
@@ -217,7 +217,7 @@ async function loadResources(view, force = false) {
     const [baseline, matched] = await Promise.all([baselineRequest, config.query || config.status ? fetchResources(config, force) : baselineRequest]);
     if (request !== state.requests[view]) return;
     const all = matched.filter(f => inSelectedRoot(f, config.root));
-    const categories = [...new Set(baseline.flatMap(f => { const parts = categoryOf(f).split(' / '); return parts.map((_, i) => parts.slice(0, i + 1).join(' / ')); }))].sort((a, b) => a.localeCompare(b));
+    const categories = [...new Set(baseline.filter(f => inSelectedRoot(f, config.root)).flatMap(f => { const parts = categoryOf(f).split(' / '); return parts.map((_, i) => parts.slice(0, i + 1).join(' / ')); }))].sort((a, b) => a.localeCompare(b));
     if (config.category && !categories.includes(config.category)) categories.push(config.category);
     renderCategories(view, categories, all);
     const files = config.category ? all.filter(f => categoryOf(f) === config.category || categoryOf(f).startsWith(config.category + ' / ')) : all;
@@ -230,10 +230,45 @@ async function loadResources(view, force = false) {
     pager($(`#${view}-pagination`), config.page, files.length, async p => { config.page = p; await loadResources(view); });
   } catch (e) { if (request === state.requests[view]) errorPanel(target, e, () => loadResources(view, true)); }
 }
+const categoryCollapsed = { library: new Set(), files: new Set() };
+const categoryData = {};
 function renderCategories(view, categories, all) {
-  const root = $(`#${view}-categories`), config = state.resources[view]; root.replaceChildren();
-  const add = (name, value, count) => { const b = button(`${name} · ${count}`, async () => { config.category = value; config.page = 1; await loadResources(view); }, 'category-chip'); b.setAttribute('aria-pressed', String(config.category === value)); root.append(b); };
-  add('全部分类', '', all.length); categories.forEach(category => add(category, category, all.filter(f => categoryOf(f) === category || categoryOf(f).startsWith(category + ' / ')).length));
+  categoryData[view] = { categories, all };
+  const root = $(`#${view}-categories`), config = state.resources[view], scroll = root.scrollTop; root.replaceChildren();
+  const query = $(`#${view}-category-search`).value.trim().toLocaleLowerCase();
+  const counts = new Map();
+  for (const f of all) { const parts = categoryOf(f).split(' / '); for (let i = 0; i < parts.length; i++) { const path = parts.slice(0, i + 1).join(' / '); counts.set(path, (counts.get(path) || 0) + 1); } }
+  function select(name, value, count) {
+    const b = button('', async () => { config.category = value; config.page = 1; await loadResources(view); }, 'category-chip');
+    b.dataset.category = value; b.title = value || '全部分类'; b.setAttribute('aria-label', `${value || name} · ${count} 个资源`); b.setAttribute('aria-pressed', String(config.category === value));
+    if (config.category === value) b.setAttribute('aria-current', 'true');
+    const icon = el('span', 'category-folder', value ? '▱' : '▦'); icon.setAttribute('aria-hidden', 'true');
+    b.append(icon, el('span', 'category-name', name), el('span', 'category-count', String(count))); return b;
+  }
+  root.append(select('全部分类', '', all.length));
+  const children = new Map();
+  for (const category of categories) { const parts = category.split(' / '), parent = parts.slice(0, -1).join(' / '); if (!children.has(parent)) children.set(parent, []); children.get(parent).push(category); }
+  function branch(parent, depth) {
+    const list = el('ul', 'category-tree');
+    for (const path of children.get(parent) || []) {
+      if (query && !path.toLocaleLowerCase().includes(query) && !categories.some(c => c.startsWith(path + ' / ') && c.toLocaleLowerCase().includes(query))) continue;
+      const li = el('li', 'category-node'), row = el('div', 'category-tree-row'); row.style.setProperty('--category-depth', Math.min(depth, 5));
+      const hasChildren = children.has(path), open = query || config.category.startsWith(path + ' / ') || !categoryCollapsed[view].has(path);
+      if (hasChildren) { const toggle = button(open ? '▾' : '▸', () => { if (open) categoryCollapsed[view].add(path); else categoryCollapsed[view].delete(path); renderCategories(view, categories, all); const next = [...root.querySelectorAll('.category-expand')].find(x => x.dataset.path === path); next?.focus({ preventScroll: true }); }, 'category-expand'); toggle.dataset.path = path; toggle.setAttribute('aria-label', `${open ? '收起' : '展开'}${path}`); toggle.setAttribute('aria-expanded', String(!!open)); if (query || config.category.startsWith(path + ' / ')) { toggle.disabled = true; toggle.title = '搜索或选中子分类时保持展开'; } row.append(toggle); }
+      else row.append(el('span', 'category-expand-placeholder'));
+      row.append(select(path.split(' / ').at(-1), path, counts.get(path) || 0)); li.append(row); if (hasChildren && open) li.append(branch(path, depth + 1)); list.append(li);
+    }
+    return list;
+  }
+  root.append(branch('', 0)); if (!root.querySelector('.category-node') && query) root.append(el('p', 'field-note category-search-empty', '没有匹配的分类'));
+  $(`#${view}-category-current`).textContent = config.category || '全部分类'; root.scrollTop = scroll;
+}
+for (const view of ['library', 'files']) {
+  const browser = $(`#${view}-browser`), toggle = $(`[data-category-toggle="${view}"]`);
+  let expanded = !matchMedia('(max-width: 700px)').matches;
+  const apply = () => { browser.classList.toggle('categories-hidden', !expanded); toggle.setAttribute('aria-expanded', String(expanded)); toggle.lastChild.textContent = expanded ? '收起分类' : '展开分类'; };
+  toggle.addEventListener('click', () => { expanded = !expanded; apply(); }); apply();
+  $(`#${view}-category-search`).addEventListener('input', () => { const data = categoryData[view]; if (data) renderCategories(view, data.categories, data.all); });
 }
 function resourceCard(f, view) {
   const card = el('article', 'card resource-card');
@@ -512,7 +547,7 @@ for (const view of ['library', 'files']) {
   onForm(`#${view}-form`, async () => { const config = state.resources[view]; config.query = $(`#${view}-query`).value.trim(); config.page = 1; await loadResources(view); });
   $(`#${view}-filter`).addEventListener('change', () => { const config = state.resources[view]; config.status = $(`#${view}-filter`).value; config.page = 1; loadResources(view).catch(noticeError); });
   $(`#${view}-root`).addEventListener('change', () => { const config = state.resources[view]; config.root = $(`#${view}-root`).value; config.page = 1; loadResources(view).catch(noticeError); });
-  $(`#${view}-clear`).addEventListener('click', () => { Object.assign(state.resources[view], { page: 1, query: '', status: '', category: '', root: '' }); for (const suffix of ['query', 'filter', 'root']) $(`#${view}-${suffix}`).value = ''; loadResources(view).catch(noticeError); });
+  $(`#${view}-clear`).addEventListener('click', () => { Object.assign(state.resources[view], { page: 1, query: '', status: '', category: '', root: '' }); for (const suffix of ['query', 'filter', 'root', 'category-search']) $(`#${view}-${suffix}`).value = ''; loadResources(view).catch(noticeError); });
   $(`#${view}-refresh`).addEventListener('click', () => loadResources(view, true).catch(noticeError));
 }
 onForm('#catalog-form', async () => { state.catalogQuery = $('#catalog-query').value.trim(); state.catalogPage = 1; await loadCatalog(); });

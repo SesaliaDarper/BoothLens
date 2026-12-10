@@ -78,9 +78,18 @@
           <div class="resource-toolbar"><label class="select-label" for="library-filter">匹配状态<select id="library-filter"><option value="">全部状态</option><option value="review">待确认</option><option value="unknown">未匹配</option><option value="auto">已匹配</option><option value="error">识别失败</option><option value="offline">离线待识别</option></select></label><button type="button" class="button subtle" id="library-refresh">刷新资源</button></div>
           <div class="resource-scope"><label class="select-label" for="library-root">素材根目录<select id="library-root"><option value="">全部根目录</option></select></label><button type="button" class="button subtle" id="library-clear">清除筛选</button><p id="library-scope" class="field-note" role="status">当前范围：全部根目录 · 全部分类 · 全部状态</p></div>
           </div>
-          <div class="category-bar"><nav id="library-categories" class="category-nav" aria-label="资源分类"></nav><button type="button" class="button subtle category-manage">管理分类</button></div>
-          <div id="library-results" class="results" aria-live="polite"></div>
-          <nav id="library-pagination" class="pagination" aria-label="资源库分页" hidden></nav>
+          <div class="resource-browser" id="library-browser">
+            <aside class="category-panel" aria-label="资源分类">
+              <div class="category-panel-heading"><h2>文件分类</h2><button type="button" class="button subtle category-manage">管理</button></div>
+              <label class="sr-only" for="library-category-search">查找分类</label><input type="search" id="library-category-search" class="category-search" placeholder="查找分类…" autocomplete="off">
+              <nav id="library-categories" class="category-nav" aria-label="资源分类"></nav>
+              <p class="category-footnote">分类仅筛选视图，不移动本地文件。</p>
+            </aside>
+            <div class="resource-main"><div class="resource-list-heading"><button type="button" class="button subtle category-toggle" data-category-toggle="library" aria-expanded="true" aria-controls="library-categories"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>收起分类</button><p id="library-category-current" class="current-category" role="status">全部分类</p></div>
+              <div id="library-results" class="results" aria-live="polite"></div>
+              <nav id="library-pagination" class="pagination" aria-label="资源库分页" hidden></nav>
+            </div>
+           </div>
         </section>
 
         <section id="view-files" aria-labelledby="files-title" hidden>
@@ -121,9 +130,18 @@
           <div class="section-head"><div><h2>本地资源 <output class="count" id="files-total" aria-label="结果数量" hidden></output></h2></div><form class="search-inline" id="files-form" role="search"><label class="sr-only" for="files-query">搜索本地资源</label><input id="files-query" type="search" placeholder="资源名称、路径、商品 ID…"><button type="submit" class="button subtle">搜索</button></form></div>
           <div class="resource-toolbar"><label class="select-label" for="files-filter">匹配状态<select id="files-filter"><option value="">全部状态</option><option value="review">待确认</option><option value="unknown">未匹配</option><option value="auto">已匹配</option><option value="error">识别失败</option><option value="offline">离线待识别</option></select></label><button type="button" class="button subtle" id="files-refresh">刷新资源</button></div>
           <div class="resource-scope"><label class="select-label" for="files-root">素材根目录<select id="files-root"><option value="">全部根目录</option></select></label><button type="button" class="button subtle" id="files-clear">清除筛选</button><p id="files-scope" class="field-note" role="status">当前范围：全部根目录 · 全部分类 · 全部状态</p></div>
-          <div class="category-bar"><nav id="files-categories" class="category-nav" aria-label="扫描资源分类"></nav><button type="button" class="button subtle category-manage">管理分类</button></div>
-          <div id="files-results" class="results" aria-live="polite"></div>
-          <nav id="files-pagination" class="pagination" aria-label="文件列表分页" hidden></nav>
+          <div class="resource-browser" id="files-browser">
+            <aside class="category-panel" aria-label="扫描资源分类">
+              <div class="category-panel-heading"><h2>文件分类</h2><button type="button" class="button subtle category-manage">管理</button></div>
+              <label class="sr-only" for="files-category-search">查找分类</label><input type="search" id="files-category-search" class="category-search" placeholder="查找分类…" autocomplete="off">
+              <nav id="files-categories" class="category-nav" aria-label="扫描资源分类"></nav>
+              <p class="category-footnote">分类仅筛选视图，不移动本地文件。</p>
+            </aside>
+            <div class="resource-main"><div class="resource-list-heading"><button type="button" class="button subtle category-toggle" data-category-toggle="files" aria-expanded="true" aria-controls="files-categories"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>收起分类</button><p id="files-category-current" class="current-category" role="status">全部分类</p></div>
+              <div id="files-results" class="results" aria-live="polite"></div>
+              <nav id="files-pagination" class="pagination" aria-label="文件列表分页" hidden></nav>
+            </div>
+           </div>
         </section>
 
         <section id="view-catalog" aria-labelledby="catalog-title" hidden>
