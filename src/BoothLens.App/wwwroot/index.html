@@ -14,228 +14,652 @@
 </head>
 <body>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M12 2.5 21.5 8v8L12 21.5 2.5 16V8L12 2.5Z"/><path d="m2.5 8 9.5 5.5L21.5 8M12 13.5v8M7.25 5.25l9.5 5.5"/></symbol>
-    <symbol id="i-library" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.4"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.4"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15 15 4.5 4.5"/></symbol>
-    <symbol id="i-jobs" viewBox="0 0 24 24"><path d="M4 14h4l2 4 4-11 2 7h4"/><rect x="2.5" y="3.5" width="19" height="17" rx="3"/></symbol>
-    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M12 2.5 21.5 8v8L12 21.5 2.5 16V8L12 2.5Z"/><path d="m2.5 8 9.5 5.5L21.5 8M12 13.5v8"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-3.8L6 21Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4.2l1.8 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3 18V7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v2"/><path d="M3 18l2.2-7h15.6L19 18a2 2 0 0 1-1.9 1.4H4.9A2 2 0 0 1 3 18Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 4.3 4.3"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4Z"/></symbol>
+    <symbol id="i-jobs" viewBox="0 0 24 24"><path d="M4 13.5h3.5l2 4 3.5-11 2.2 7H20"/><rect x="3" y="4" width="18" height="16" rx="3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h6.5m4.5 0H20M4 17h3.5m4.5 0h8"/><circle cx="12.75" cy="7" r="2.25"/><circle cx="9.75" cy="17" r="2.25"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
     <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6.5 6.5-1 1a3.6 3.6 0 0 1-5-5l3.25-3.25a3.6 3.6 0 0 1 5 0m6.75.25 1-1a3.6 3.6 0 0 1 5 5l-3.25 3.25a3.6 3.6 0 0 1-5 0" transform="rotate(-12 12 12)"/></symbol>
-    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7-9 9m7 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M4.5 16.5v2A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9m7 2v3.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H9"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m10.6-.5A8 8 0 0 0 6 6m-1.6 6.5A8 8 0 0 0 18 18"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6ZM14 3v5h4M9 12h6m-6 4h6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3h8L19 7.5V20a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 12.5h6M9 16h4.5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="4.5" rx="1.2"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 13h4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20.5 7.7v8.6L12 21.2 3.5 16.3V7.7Z"/><path d="m3.5 7.7 8.5 4.9 8.5-4.9M12 12.6v8.6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
-    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-12-4v4h4M4 12h16"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 4H5.5A1.5 1.5 0 0 0 4 5.5V8m12-4h2.5A1.5 1.5 0 0 1 20 5.5V8m0 8v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+    <symbol id="i-grid-lg" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.5"/></symbol>
+    <symbol id="i-grid-sm" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="4.2" height="4.2" rx="1"/><rect x="9.9" y="3.5" width="4.2" height="4.2" rx="1"/><rect x="16.3" y="3.5" width="4.2" height="4.2" rx="1"/><rect x="3.5" y="9.9" width="4.2" height="4.2" rx="1"/><rect x="9.9" y="9.9" width="4.2" height="4.2" rx="1"/><rect x="16.3" y="9.9" width="4.2" height="4.2" rx="1"/><rect x="3.5" y="16.3" width="4.2" height="4.2" rx="1"/><rect x="9.9" y="16.3" width="4.2" height="4.2" rx="1"/><rect x="16.3" y="16.3" width="4.2" height="4.2" rx="1"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5m6-5v5M7 8h10v3.5a5 5 0 0 1-5 5 5 5 0 0 1-5-5V8Zm5 8.5V21"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.6 3 8.4 7 9.5 4-1.1 7-4.9 7-9.5V6Z"/><path d="m9.2 12.2 2 2 3.8-4"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 4.5v3M17 6h3M5.5 17v2.5M4.2 18.2h2.5"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9.2 9.2 5.6 5.6m0-5.6-5.6 5.6"/></symbol>
   </svg>
 
   <a class="skip-link" href="#workspace">跳到主内容</a>
   <div class="shell">
-    <aside class="sidebar">
+    <aside class="sidebar" aria-label="侧边导航栏">
       <a class="brand" href="#library" aria-label="BoothLens 资源库">
-        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-brand"/></svg></span>
-        <span class="brand-text"><strong>BoothLens</strong><small>资源管理工作台</small></span>
+        <img class="brand-logo" src="/app-icon.png" alt="" width="34" height="34">
+        <span class="brand-text">
+          <strong>BoothLens</strong>
+          <small>Local Asset Studio</small>
+        </span>
       </a>
+
       <nav class="nav" aria-label="主导航">
+        <span class="nav-label">资产库</span>
         <a href="#library" data-view="library" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg><span>资源库</span></a>
-        <a href="#files" data-view="files"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span>扫描整理</span></a>
-        <a href="#discover" data-view="discover"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>BOOTH 搜索</span></a>
+        <a href="#catalog" data-view="catalog"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span>已保存商品</span></a>
+
+        <span class="nav-label">工作流</span>
+        <a href="#files" data-view="files"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg><span>扫描整理</span></a>
+        <a href="#discover" data-view="discover"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg><span>BOOTH 搜索</span></a>
         <a href="#jobs" data-view="jobs"><svg class="icon" aria-hidden="true"><use href="#i-jobs"/></svg><span>导入记录</span></a>
+
+        <span class="nav-label nav-label-spacer">系统</span>
         <a href="#settings" data-view="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>设置</span></a>
-        <a class="nav-secondary" href="#catalog" data-view="catalog"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg><span>已保存商品</span></a>
       </nav>
-      <div class="sidebar-note"><span class="status-dot"></span><div><strong>本地工作区</strong><small>封面与索引存储在本机</small></div></div>
+
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong>本地优先工作区</strong>
+          <small>封面与索引仅存于本机</small>
+        </div>
+      </div>
     </aside>
 
     <div class="workspace" id="workspace" tabindex="-1">
       <header class="topbar">
-        <div class="breadcrumb"><span>工作台</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg><strong id="current-view">资源库</strong></div>
-        <div class="topbar-actions"><button class="button subtle theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">☾ 深色</button><span class="workspace-label"><span class="status-dot" aria-hidden="true"></span>本地资产管理</span></div>
+        <div class="breadcrumb">
+          <span class="breadcrumb-root">工作台</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+          <strong id="current-view">资源库</strong>
+        </div>
+        <div class="topbar-actions">
+          <button class="button subtle theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">
+            <svg class="icon theme-toggle-icon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <span class="theme-toggle-label">深色</span>
+          </button>
+          <span class="workspace-label"><span class="status-dot" aria-hidden="true"></span>本地服务</span>
+        </div>
       </header>
 
       <main class="content">
-        <div id="connection-status" class="connection-status" role="alert" hidden><div><strong>本地服务连接中断</strong><p>页面仍可保留，但下载、扫描和导入需要 BoothLens 程序运行。请重新双击启动程序；不要关闭启动窗口。</p></div><button id="connection-retry" class="button subtle" type="button">重新检测</button><a class="button subtle" href="https://github.com/SesaliaDarper/BoothLens/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 备用下载</a></div>
+        <div id="connection-status" class="connection-status" role="alert" hidden>
+          <span class="connection-icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+          <div>
+            <strong>本地服务连接中断</strong>
+            <p>页面仍可保留，但下载、扫描和导入需要 BoothLens 程序运行。请重新双击启动程序；不要关闭启动窗口。</p>
+          </div>
+          <div class="row-actions">
+            <button id="connection-retry" class="button subtle" type="button">重新检测</button>
+            <a class="button subtle" href="https://github.com/SesaliaDarper/BoothLens/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 备用下载</a>
+          </div>
+        </div>
+
         <a id="scan-live" class="scan-live" href="#files" role="status" hidden></a>
+
+        <!-- 资源库视图 -->
         <section id="view-library" aria-labelledby="library-title">
           <div class="library-heading">
-            <div class="library-title-group"><h1 id="library-title">资源库 <output class="count" id="library-total" aria-label="结果数量" hidden></output></h1><p class="library-caption">让每一份素材，都有迹可循。</p></div>
-            <div class="row-actions"><a class="button subtle" href="#files"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>扫描目录</a><button type="button" class="button primary" id="open-add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>添加商品</button></div>
+            <div class="library-title-group">
+              <h1 id="library-title">资源库 <output class="count" id="library-total" aria-label="结果数量" hidden></output></h1>
+              <p class="library-caption">每一份本地素材容器，都在这里清晰归档。</p>
+            </div>
+            <div class="row-actions">
+              <a class="button subtle" href="#files"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>扫描目录</a>
+              <button type="button" class="button primary" id="open-add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>添加商品</button>
+            </div>
           </div>
+
           <div class="library-controls">
-          <div class="section-head library-search">
-            <form class="search-inline" id="library-form" role="search">
-              <label class="sr-only" for="library-query">搜索资源库</label>
-              <div class="search-field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="library-query" type="search" placeholder="搜索资源库…" autocomplete="off"><kbd aria-hidden="true">/</kbd></div>
-              <button type="submit" class="button subtle">搜索</button>
-            </form>
+            <div class="filter-row">
+              <form class="search-inline library-search" id="library-form" role="search">
+                <label class="sr-only" for="library-query">搜索资源库</label>
+                <div class="search-field">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                  <input id="library-query" type="search" placeholder="搜索名称、商品、路径或 ID…" autocomplete="off">
+                  <kbd aria-hidden="true">/</kbd>
+                </div>
+                <button type="submit" class="button subtle">搜索</button>
+              </form>
+
+              <div class="resource-toolbar">
+                <label class="select-label" for="library-filter">
+                  <span class="select-caption">状态</span>
+                  <select id="library-filter">
+                    <option value="">全部状态</option>
+                    <option value="review">待确认</option>
+                    <option value="unknown">未匹配</option>
+                    <option value="auto">已匹配</option>
+                    <option value="error">识别失败</option>
+                    <option value="offline">离线待识别</option>
+                  </select>
+                </label>
+                <label class="select-label root-select-label" for="library-root">
+                  <span class="select-caption">根目录</span>
+                  <select id="library-root"><option value="">全部根目录</option></select>
+                </label>
+                <button type="button" class="button ghost icon-only-sm" id="library-refresh" title="刷新资源" aria-label="刷新资源">
+                  <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+                  <span>刷新</span>
+                </button>
+                <button type="button" class="button ghost" id="library-clear">清除</button>
+              </div>
+            </div>
+            <p id="library-scope" class="scope-line" role="status">当前范围：全部根目录 · 全部分类 · 全部状态</p>
           </div>
-          <div class="resource-toolbar"><label class="select-label" for="library-filter">匹配状态<select id="library-filter"><option value="">全部状态</option><option value="review">待确认</option><option value="unknown">未匹配</option><option value="auto">已匹配</option><option value="error">识别失败</option><option value="offline">离线待识别</option></select></label><button type="button" class="button subtle" id="library-refresh">刷新资源</button></div>
-          <div class="resource-scope"><label class="select-label" for="library-root">素材根目录<select id="library-root"><option value="">全部根目录</option></select></label><button type="button" class="button subtle" id="library-clear">清除筛选</button><p id="library-scope" class="field-note" role="status">当前范围：全部根目录 · 全部分类 · 全部状态</p></div>
-          </div>
+
           <div class="resource-browser" id="library-browser">
             <aside class="category-panel" aria-label="资源分类">
-              <div class="category-panel-heading"><h2>文件分类</h2><button type="button" class="button subtle category-manage">管理</button></div>
-              <label class="sr-only" for="library-category-search">查找分类</label><input type="search" id="library-category-search" class="category-search" placeholder="查找分类…" autocomplete="off">
+              <div class="category-panel-heading">
+                <h2>文件分类</h2>
+                <button type="button" class="button ghost category-manage">管理</button>
+              </div>
+              <div class="category-search-wrap">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <label class="sr-only" for="library-category-search">查找分类</label>
+                <input type="search" id="library-category-search" class="category-search" placeholder="筛选分类…" autocomplete="off">
+              </div>
               <nav id="library-categories" class="category-nav" aria-label="资源分类"></nav>
-              <p class="category-footnote">分类仅筛选视图，不移动本地文件。</p>
+              <p class="category-footnote">分类仅筛选视图，不会移动磁盘文件。</p>
             </aside>
-            <div class="resource-main"><div class="resource-list-heading"><button type="button" class="button subtle category-toggle" data-category-toggle="library" aria-expanded="true" aria-controls="library-categories"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>收起分类</button><p id="library-category-current" class="current-category" role="status">全部分类</p></div>
+
+            <div class="resource-main">
+              <div class="resource-list-heading">
+                <div class="list-heading-left">
+                  <button type="button" class="button subtle category-toggle" data-category-toggle="library" aria-expanded="true" aria-controls="library-categories"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg>收起分类</button>
+                  <p id="library-category-current" class="current-category" role="status">全部分类</p>
+                </div>
+                <div class="density-switch" role="group" aria-label="卡片密度">
+                  <button type="button" class="density-btn" data-density="comfortable" aria-pressed="true" title="舒适视图" aria-label="舒适网格">
+                    <svg class="icon" aria-hidden="true"><use href="#i-grid-lg"/></svg>
+                  </button>
+                  <button type="button" class="density-btn" data-density="compact" aria-pressed="false" title="紧凑视图" aria-label="紧凑网格">
+                    <svg class="icon" aria-hidden="true"><use href="#i-grid-sm"/></svg>
+                  </button>
+                </div>
+              </div>
               <div id="library-results" class="results" aria-live="polite"></div>
               <nav id="library-pagination" class="pagination" aria-label="资源库分页" hidden></nav>
             </div>
-           </div>
+          </div>
         </section>
 
+        <!-- 扫描整理视图 -->
         <section id="view-files" aria-labelledby="files-title" hidden>
-          <div class="page-head"><h1 id="files-title">扫描整理</h1></div>
-          <p id="roots-message" class="error" role="status" hidden></p>
+          <div class="page-head">
+            <h1 id="files-title">扫描整理</h1>
+            <p>指定本地素材根目录并预览层级结构，确认无误后再启动在线扫描与匹配。</p>
+          </div>
+          <p id="roots-message" class="error-banner" role="status" hidden></p>
+
           <div class="panel scan-panel">
-            <div class="panel-heading"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span><div><h2>在线扫描</h2><p>填写运行 BoothLens 的电脑上的完整路径；打开页面不会自动扫描。</p></div></div>
+            <div class="panel-heading">
+              <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
+              <div>
+                <h2>在线扫描</h2>
+                <p>填写运行 BoothLens 的电脑上的完整路径；打开页面不会自动扫描。</p>
+              </div>
+            </div>
             <form class="scan-form" id="scan-form">
-              <label for="scan-stored-root">已保存的素材根目录</label><select id="scan-stored-root"><option value="">选择根目录或在下方输入路径</option></select>
-              <label for="scan-root">素材目录 / 单个归档路径</label><input id="scan-root" type="text" placeholder="例如 E:\素材库，或单个归档的完整路径" required autocomplete="off" spellcheck="false">
-              <label for="scan-mode">目录识别模式</label><select id="scan-mode"><option value="auto">自动识别（推荐）</option><option value="library">整个资源库（下层为分类目录）</option><option value="category">单个分类（直接子项为资源）</option><option value="asset">单个资源（当前文件夹本身）</option></select>
-              <p class="field-note">不确定目录层级时，先预览结构。</p>
-              <p class="form-error" role="alert" hidden></p><div class="form-actions"><button type="button" class="button subtle" id="scan-preview">预览目录结构</button><button type="submit" class="button primary" id="scan-submit"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>开始在线扫描</button></div>
+              <div class="scan-grid">
+                <div class="field-group">
+                  <label for="scan-stored-root">已保存的素材根目录</label>
+                  <select id="scan-stored-root"><option value="">选择根目录或在右侧输入路径</option></select>
+                </div>
+                <div class="field-group">
+                  <label for="scan-mode">目录识别模式</label>
+                  <select id="scan-mode">
+                    <option value="auto">自动识别（推荐）</option>
+                    <option value="library">整个资源库（下层为分类目录）</option>
+                    <option value="category">单个分类（直接子项为资源）</option>
+                    <option value="asset">单个资源（当前文件夹本身）</option>
+                  </select>
+                </div>
+                <div class="field-group field-span-2">
+                  <label for="scan-root">素材目录 / 单个归档路径</label>
+                  <input id="scan-root" type="text" placeholder="例如 E:\素材库，或单个归档的完整路径" required autocomplete="off" spellcheck="false">
+                  <p class="field-note">不确定目录层级时，建议先点击“预览目录结构”核对边界。</p>
+                </div>
+              </div>
+              <p class="form-error" role="alert" hidden></p>
+              <div class="form-actions">
+                <button type="button" class="button subtle" id="scan-preview">预览目录结构</button>
+                <button type="submit" class="button primary" id="scan-submit"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>开始在线扫描</button>
+              </div>
               <div id="scan-preview-result" class="scan-preview-result" aria-live="polite" hidden></div>
             </form>
+
             <div id="scan-result" class="scan-result" role="status" hidden></div>
             <div id="scan-progress" class="scan-progress" role="status" aria-live="polite" hidden>
-              <div class="scan-progress-head"><strong id="scan-state">尚未开始扫描</strong><div class="row-actions"><button type="button" class="button subtle" id="scan-cancel" hidden>取消扫描</button><button type="button" class="button subtle" id="scan-retry" hidden>重新扫描</button></div></div>
+              <div class="scan-progress-head">
+                <strong id="scan-state">尚未开始扫描</strong>
+                <div class="row-actions">
+                  <button type="button" class="button subtle" id="scan-cancel" hidden>取消扫描</button>
+                  <button type="button" class="button subtle" id="scan-retry" hidden>重新扫描</button>
+                </div>
+              </div>
               <progress id="scan-meter" max="1" value="0" aria-label="容器处理进度"></progress>
-              <div class="scan-counts"><span>发现 <strong id="scan-discovered">0</strong></span><span>已处理 <strong id="scan-processed">0</strong></span><span>已绑定 <strong id="scan-bound">0</strong></span><span>待确认 <strong id="scan-review">0</strong></span><span>未匹配 <strong id="scan-unknown">0</strong></span><span>跳过已绑定/待确认 <strong id="scan-skipped">0</strong></span></div>
-              <p id="scan-current" class="path"></p><p id="scan-error" class="error" hidden></p>
+              <div class="scan-counts">
+                <div class="scan-stat"><span>发现</span><strong id="scan-discovered">0</strong></div>
+                <div class="scan-stat"><span>已处理</span><strong id="scan-processed">0</strong></div>
+                <div class="scan-stat is-good"><span>已绑定</span><strong id="scan-bound">0</strong></div>
+                <div class="scan-stat is-warn"><span>待确认</span><strong id="scan-review">0</strong></div>
+                <div class="scan-stat"><span>未匹配</span><strong id="scan-unknown">0</strong></div>
+                <div class="scan-stat"><span>已跳过</span><strong id="scan-skipped">0</strong></div>
+              </div>
+              <p id="scan-current" class="path"></p>
+              <p id="scan-error" class="error" hidden></p>
             </div>
-            <div id="scan-poll-error" class="scan-poll-error" role="alert" hidden><p id="scan-poll-message" class="error"></p><button type="button" class="button subtle" id="scan-status-retry">重试读取状态</button></div>
+            <div id="scan-poll-error" class="scan-poll-error" role="alert" hidden>
+              <p id="scan-poll-message" class="error"></p>
+              <button type="button" class="button subtle" id="scan-status-retry">重试读取状态</button>
+            </div>
           </div>
+
           <details class="panel structure-panel" id="structure-panel">
-            <summary id="structure-title">高级：目录结构与修复</summary>
-            <div class="structure-explanation"><p><strong>分类目录</strong>展开为多张卡片；<strong>完整资源</strong>合为一张；<strong>自动判断</strong>清除手动边界。仅重建索引，保留绑定与原文件。</p></div>
-            <button type="button" class="button subtle" id="scan-repair">修复目录结构（不联网）</button>
+            <summary id="structure-title">高级：目录结构与离线修复</summary>
+            <div class="structure-explanation">
+              <p><strong>分类目录</strong>展开为多张卡片；<strong>完整资源</strong>合为一张；<strong>自动判断</strong>清除手动边界。仅重建索引，保留绑定与原文件。</p>
+            </div>
+            <button type="button" class="button subtle" id="scan-repair"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>修复目录结构（不联网）</button>
             <form id="structure-form" class="stack-form">
-              <label for="structure-root">重建索引的素材根目录</label><select id="structure-root"><option value="">使用上方输入的素材根目录</option></select>
-              <div class="structure-folder-heading"><span class="field-note">从目录列表选择，或直接输入完整路径</span><button type="button" class="button subtle" id="structure-refresh">读取目录列表</button></div><div id="structure-folders" class="structure-folders" aria-live="polite"><p class="field-note">选择根目录后可读取其文件夹列表；读取列表不会扫描或联网。</p></div>
-              <label for="structure-path">需要纠正的文件夹完整路径</label><input id="structure-path" type="text" required autocomplete="off" spellcheck="false" placeholder="填写被误当成资源的分类目录，或被错误拆分的完整资源文件夹">
-              <label for="structure-kind">目录边界</label><select id="structure-kind"><option value="category">分类目录：展开下层资源</option><option value="asset">完整资源：合并内部条目</option><option value="auto">自动判断：清除手动边界</option></select>
+              <label for="structure-root">重建索引的素材根目录</label>
+              <select id="structure-root"><option value="">使用上方输入的素材根目录</option></select>
+              <div class="structure-folder-heading">
+                <span class="field-note">从目录列表选择，或直接输入完整路径</span>
+                <button type="button" class="button subtle" id="structure-refresh">读取目录列表</button>
+              </div>
+              <div id="structure-folders" class="structure-folders" aria-live="polite">
+                <p class="field-note">选择根目录后可读取其文件夹列表；读取列表不会扫描或联网。</p>
+              </div>
+              <label for="structure-path">需要纠正的文件夹完整路径</label>
+              <input id="structure-path" type="text" required autocomplete="off" spellcheck="false" placeholder="填写被误当成资源的分类目录，或被错误拆分的完整资源文件夹">
+              <label for="structure-kind">目录边界</label>
+              <select id="structure-kind">
+                <option value="category">分类目录：展开下层资源</option>
+                <option value="asset">完整资源：合并内部条目</option>
+                <option value="auto">自动判断：清除手动边界</option>
+              </select>
               <p class="field-note">可直接输入未显示为卡片的父文件夹路径。只重建目录索引，保留绑定及候选，原文件不动；不访问 BOOTH。</p>
-              <p class="form-error" role="alert" hidden></p><div class="form-actions"><button type="submit" class="button primary" id="structure-submit">应用边界并离线修复</button></div>
+              <p class="form-error" role="alert" hidden></p>
+              <div class="form-actions">
+                <button type="submit" class="button primary" id="structure-submit">应用边界并离线修复</button>
+              </div>
             </form>
           </details>
-          <div class="section-head"><div><h2>本地资源 <output class="count" id="files-total" aria-label="结果数量" hidden></output></h2></div><form class="search-inline" id="files-form" role="search"><label class="sr-only" for="files-query">搜索本地资源</label><input id="files-query" type="search" placeholder="资源名称、路径、商品 ID…"><button type="submit" class="button subtle">搜索</button></form></div>
-          <div class="resource-toolbar"><label class="select-label" for="files-filter">匹配状态<select id="files-filter"><option value="">全部状态</option><option value="review">待确认</option><option value="unknown">未匹配</option><option value="auto">已匹配</option><option value="error">识别失败</option><option value="offline">离线待识别</option></select></label><button type="button" class="button subtle" id="files-refresh">刷新资源</button></div>
-          <div class="resource-scope"><label class="select-label" for="files-root">素材根目录<select id="files-root"><option value="">全部根目录</option></select></label><button type="button" class="button subtle" id="files-clear">清除筛选</button><p id="files-scope" class="field-note" role="status">当前范围：全部根目录 · 全部分类 · 全部状态</p></div>
+
+          <div class="section-head">
+            <h2>本地资源 <output class="count" id="files-total" aria-label="结果数量" hidden></output></h2>
+          </div>
+
+          <div class="library-controls">
+            <div class="filter-row">
+              <form class="search-inline library-search" id="files-form" role="search">
+                <label class="sr-only" for="files-query">搜索本地资源</label>
+                <div class="search-field">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                  <input id="files-query" type="search" placeholder="资源名称、路径、商品 ID…" autocomplete="off">
+                </div>
+                <button type="submit" class="button subtle">搜索</button>
+              </form>
+              <div class="resource-toolbar">
+                <label class="select-label" for="files-filter">
+                  <span class="select-caption">状态</span>
+                  <select id="files-filter">
+                    <option value="">全部状态</option>
+                    <option value="review">待确认</option>
+                    <option value="unknown">未匹配</option>
+                    <option value="auto">已匹配</option>
+                    <option value="error">识别失败</option>
+                    <option value="offline">离线待识别</option>
+                  </select>
+                </label>
+                <label class="select-label root-select-label" for="files-root">
+                  <span class="select-caption">根目录</span>
+                  <select id="files-root"><option value="">全部根目录</option></select>
+                </label>
+                <button type="button" class="button ghost icon-only-sm" id="files-refresh" title="刷新资源" aria-label="刷新资源">
+                  <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+                  <span>刷新</span>
+                </button>
+                <button type="button" class="button ghost" id="files-clear">清除</button>
+              </div>
+            </div>
+            <p id="files-scope" class="scope-line" role="status">当前范围：全部根目录 · 全部分类 · 全部状态</p>
+          </div>
+
           <div class="resource-browser" id="files-browser">
             <aside class="category-panel" aria-label="扫描资源分类">
-              <div class="category-panel-heading"><h2>文件分类</h2><button type="button" class="button subtle category-manage">管理</button></div>
-              <label class="sr-only" for="files-category-search">查找分类</label><input type="search" id="files-category-search" class="category-search" placeholder="查找分类…" autocomplete="off">
+              <div class="category-panel-heading">
+                <h2>文件分类</h2>
+                <button type="button" class="button ghost category-manage">管理</button>
+              </div>
+              <div class="category-search-wrap">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <label class="sr-only" for="files-category-search">查找分类</label>
+                <input type="search" id="files-category-search" class="category-search" placeholder="筛选分类…" autocomplete="off">
+              </div>
               <nav id="files-categories" class="category-nav" aria-label="扫描资源分类"></nav>
-              <p class="category-footnote">分类仅筛选视图，不移动本地文件。</p>
+              <p class="category-footnote">分类仅筛选视图，不会移动磁盘文件。</p>
             </aside>
-            <div class="resource-main"><div class="resource-list-heading"><button type="button" class="button subtle category-toggle" data-category-toggle="files" aria-expanded="true" aria-controls="files-categories"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>收起分类</button><p id="files-category-current" class="current-category" role="status">全部分类</p></div>
+            <div class="resource-main">
+              <div class="resource-list-heading">
+                <div class="list-heading-left">
+                  <button type="button" class="button subtle category-toggle" data-category-toggle="files" aria-expanded="true" aria-controls="files-categories"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg>收起分类</button>
+                  <p id="files-category-current" class="current-category" role="status">全部分类</p>
+                </div>
+                <div class="density-switch" role="group" aria-label="卡片密度">
+                  <button type="button" class="density-btn" data-density="comfortable" aria-pressed="true" title="舒适视图" aria-label="舒适网格">
+                    <svg class="icon" aria-hidden="true"><use href="#i-grid-lg"/></svg>
+                  </button>
+                  <button type="button" class="density-btn" data-density="compact" aria-pressed="false" title="紧凑视图" aria-label="紧凑网格">
+                    <svg class="icon" aria-hidden="true"><use href="#i-grid-sm"/></svg>
+                  </button>
+                </div>
+              </div>
               <div id="files-results" class="results" aria-live="polite"></div>
               <nav id="files-pagination" class="pagination" aria-label="文件列表分页" hidden></nav>
             </div>
-           </div>
-        </section>
-
-        <section id="view-catalog" aria-labelledby="catalog-title" hidden>
-          <div class="page-head"><div class="section-kicker">商品档案</div><h1 id="catalog-title">已保存商品</h1><p>这里保留 BOOTH 商品目录；本地素材容器在“资源库”中统一管理。</p></div>
-          <div class="section-head"><h2>商品目录 <output class="count" id="catalog-total" hidden></output></h2><form class="search-inline" id="catalog-form" role="search"><label class="sr-only" for="catalog-query">搜索已保存商品</label><input id="catalog-query" type="search" placeholder="商品名、店铺、ID…"><button type="submit" class="button subtle">搜索</button></form></div>
-          <div id="catalog-results" class="results" aria-live="polite"></div><nav id="catalog-pagination" class="pagination" aria-label="商品目录分页" hidden></nav>
-        </section>
-
-        <section id="view-discover" aria-labelledby="discover-title" hidden>
-          <div class="page-head"><div class="section-kicker">发现资源</div><h1 id="discover-title">BOOTH 搜索</h1><p>通过关键词查找 BOOTH 商品，再选择要保存到资源库的条目。</p></div>
-          <div class="panel search-panel">
-            <form class="inline-form" id="discover-form" role="search"><label class="sr-only" for="discover-query">BOOTH 关键词</label><div class="search-field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="discover-query" type="search" placeholder="输入商品名、店铺名或关键字…" required autocomplete="off"></div><button type="submit" class="button primary">搜索 BOOTH</button></form>
-            <div class="inline-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>搜索结果只显示文字。保存商品时，才会下载一张封面到本机。</div>
           </div>
-          <div class="section-head"><div><h2>搜索结果 <output class="count" id="discover-total" aria-label="结果数量" hidden></output></h2></div></div>
+        </section>
+
+        <!-- 已保存商品视图 -->
+        <section id="view-catalog" aria-labelledby="catalog-title" hidden>
+          <div class="page-head page-head-row">
+            <div>
+              <h1 id="catalog-title">已保存商品 <output class="count" id="catalog-total" hidden></output></h1>
+              <p>这里保留 BOOTH 商品档案与手动建档条目；本地素材容器在“资源库”中统一管理。</p>
+            </div>
+            <form class="search-inline" id="catalog-form" role="search">
+              <label class="sr-only" for="catalog-query">搜索已保存商品</label>
+              <div class="search-field">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="catalog-query" type="search" placeholder="商品名、店铺、ID…" autocomplete="off">
+              </div>
+              <button type="submit" class="button subtle">搜索</button>
+            </form>
+          </div>
+          <div id="catalog-results" class="results" aria-live="polite"></div>
+          <nav id="catalog-pagination" class="pagination" aria-label="商品目录分页" hidden></nav>
+        </section>
+
+        <!-- BOOTH 搜索视图 -->
+        <section id="view-discover" aria-labelledby="discover-title" hidden>
+          <div class="page-head">
+            <h1 id="discover-title">BOOTH 搜索</h1>
+            <p>通过关键词查找 BOOTH 商品，再选择需要保存到本机档案的条目。</p>
+          </div>
+          <div class="panel search-panel">
+            <form class="inline-form" id="discover-form" role="search">
+              <label class="sr-only" for="discover-query">BOOTH 关键词</label>
+              <div class="search-field search-field-lg">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="discover-query" type="search" placeholder="输入商品名、店铺名或日文原名关键词…" required autocomplete="off">
+              </div>
+              <button type="submit" class="button primary">搜索 BOOTH</button>
+            </form>
+            <div class="inline-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+              <span>搜索结果仅显示文字。点击保存商品时，才会下载一张封面到本机。</span>
+            </div>
+          </div>
+          <div class="section-head">
+            <h2>搜索结果 <output class="count" id="discover-total" aria-label="结果数量" hidden></output></h2>
+          </div>
           <div id="discover-results" class="results" aria-live="polite"></div>
         </section>
 
+        <!-- 导入记录视图 -->
         <section id="view-jobs" aria-labelledby="jobs-title" hidden>
-          <div class="page-head page-head-row"><div><div class="section-kicker">导入管理</div><h1 id="jobs-title">导入记录</h1><p>在这里查看处理状态、提示信息和输出位置。</p></div><button type="button" class="button subtle" id="refresh-jobs"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>刷新记录</button></div>
+          <div class="page-head page-head-row">
+            <div>
+              <h1 id="jobs-title">导入记录</h1>
+              <p>实时追踪发送到 Unity Editor 的导入任务、状态与输出路径。</p>
+            </div>
+            <button type="button" class="button subtle" id="refresh-jobs"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>刷新记录</button>
+          </div>
           <div id="jobs-results" class="results" aria-live="polite"></div>
         </section>
 
+        <!-- 设置视图 -->
         <section id="view-settings" aria-labelledby="settings-title" hidden>
-          <div class="page-head"><h1 id="settings-title">设置</h1></div>
-          <div class="panel appearance-panel"><div class="panel-heading"><div><h2>外观</h2><p>主题保存在当前浏览器，跟随系统会自动响应系统外观。</p></div></div><label class="select-label" for="theme-choice">颜色主题<select id="theme-choice"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
-          <div class="panel settings-panel">
-            <div class="panel-heading"><div><h2>Unity 连接组件</h2><p>一键安装到工程 Packages，无需下载或复制脚本，支持离线安装。</p></div></div>
-            <div class="row-actions"><button type="button" class="button primary" data-bridge-manage>一键连接 Unity</button></div><p class="field-note">每个工程只需安装一次；已有旧脚本会检查并备份迁移，等待 Unity 编译后即可连接。</p>
-            <details class="detail-fold"><summary>高级：旧版脚本下载</summary>
-            <div class="bridge-help"><div class="row-actions"><a class="button subtle" href="/unity/BoothRelay.cs" download="BoothRelay.cs">下载桥接脚本</a><a class="button subtle" href="/unity/BoothRelay.zip" download="BoothRelay.zip">下载 ZIP</a><a class="button subtle" href="https://github.com/SesaliaDarper/BoothLens/releases/latest/download/BoothRelay.cs" target="_blank" rel="noopener noreferrer">GitHub 备用下载</a></div><p class="bridge-download-status field-note" role="status" hidden></p><p class="field-note">放入 <code>Assets/Editor/BoothRelay.cs</code>（旧版直接替换），等待 Unity 编译完成，再刷新工程列表。</p></div>
-            </details>
-            <form id="settings-form" class="stack-form settings-extra">
-              <label for="cookie-header">BOOTH Cookie（仅本次会话，选填）</label><input id="cookie-header" type="password" autocomplete="off" placeholder="粘贴 Cookie 请求头原文；不保存到磁盘">
-              <p class="form-error" role="alert" hidden></p><div class="form-actions"><button type="submit" class="button primary" id="save-settings">保存 Cookie</button></div>
-            </form>
-            <p class="inline-note" id="settings-status" role="status"></p>
+          <div class="page-head">
+            <h1 id="settings-title">设置</h1>
+            <p>管理界面外观、Unity 工程连接组件以及会话级 BOOTH 访问选项。</p>
+          </div>
+
+          <div class="settings-stack">
+            <div class="panel settings-card">
+              <div class="panel-heading">
+                <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+                <div>
+                  <h2>外观主题</h2>
+                  <p>偏好保存在当前浏览器，跟随系统会自动响应 Windows 浅色/深色模式。</p>
+                </div>
+              </div>
+              <div class="theme-picker" role="group" aria-label="选择颜色主题">
+                <button type="button" class="theme-option" data-theme-set="system" aria-pressed="true">
+                  <svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg>
+                  <span>跟随系统</span>
+                </button>
+                <button type="button" class="theme-option" data-theme-set="light" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>
+                  <span>浅色模式</span>
+                </button>
+                <button type="button" class="theme-option" data-theme-set="dark" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+                  <span>深色模式</span>
+                </button>
+              </div>
+              <label class="select-label sr-only" for="theme-choice">颜色主题
+                <select id="theme-choice">
+                  <option value="system">跟随系统</option>
+                  <option value="light">浅色</option>
+                  <option value="dark">深色</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="panel settings-card">
+              <div class="panel-heading">
+                <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg></span>
+                <div>
+                  <h2>Unity 连接组件</h2>
+                  <p>一键离线安装到工程 <code>Packages/com.boothlens.bridge</code>，无需手动复制脚本。</p>
+                </div>
+              </div>
+              <div class="settings-action-bar">
+                <button type="button" class="button primary" data-bridge-manage><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg>一键连接 Unity</button>
+                <span class="field-note">每个工程只需安装一次；旧脚本会自动备份迁移。</span>
+              </div>
+              <details class="detail-fold settings-fold">
+                <summary>高级：旧版桥接脚本下载</summary>
+                <div class="bridge-help">
+                  <div class="row-actions">
+                    <a class="button subtle" href="/unity/BoothRelay.cs" download="BoothRelay.cs">下载桥接脚本</a>
+                    <a class="button subtle" href="/unity/BoothRelay.zip" download="BoothRelay.zip">下载 ZIP</a>
+                    <a class="button subtle" href="https://github.com/SesaliaDarper/BoothLens/releases/latest/download/BoothRelay.cs" target="_blank" rel="noopener noreferrer">GitHub 备用下载</a>
+                  </div>
+                  <p class="bridge-download-status field-note" role="status" hidden></p>
+                  <p class="field-note">放入 <code>Assets/Editor/BoothRelay.cs</code>（旧版直接替换），等待 Unity 编译完成，再刷新工程列表。</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="panel settings-card">
+              <div class="panel-heading">
+                <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                <div>
+                  <h2>BOOTH 会话 Cookie</h2>
+                  <p>选填。仅驻留当前进程内存，不写入数据库、配置文件或日志。</p>
+                </div>
+              </div>
+              <form id="settings-form" class="stack-form">
+                <label for="cookie-header">Cookie 请求头原文</label>
+                <input id="cookie-header" type="password" autocomplete="off" placeholder="粘贴 Cookie 请求头原文；公共商品通常无需填写">
+                <p class="form-error" role="alert" hidden></p>
+                <div class="form-actions">
+                  <button type="submit" class="button primary" id="save-settings">保存 Cookie</button>
+                </div>
+              </form>
+              <p class="inline-note" id="settings-status" role="status"></p>
+            </div>
           </div>
         </section>
       </main>
     </div>
   </div>
 
-  <dialog class="dialog" id="bridge-dialog" aria-labelledby="bridge-title"><div class="dialog-head"><h2 id="bridge-title">连接 Unity 工程</h2><button class="icon-button" type="button" data-close aria-label="关闭">×</button></div><div class="dialog-body stack-form"><p class="field-note">组件安装到 Packages/com.boothlens.bridge；不改商品素材或 Packages/manifest.json。安装前请退出 Play Mode，等待当前编译及导入结束。</p><label for="bridge-project-list">正在运行的工程</label><select id="bridge-project-list"><option value="">正在发现工程…</option></select><p class="field-note" id="bridge-discovery-message"></p><label for="bridge-project-path">Unity 工程根目录</label><div class="row-actions"><input id="bridge-project-path" class="row-main" placeholder="包含 Assets、Packages 和 ProjectSettings 的目录"><button type="button" class="button subtle" id="bridge-browse">选择工程文件夹</button></div><div class="row-actions"><button type="button" class="button subtle" id="bridge-inspect">检查状态</button><button type="button" class="button primary" id="bridge-install" disabled>安装连接组件</button><button type="button" class="button subtle" id="bridge-uninstall" disabled>卸载组件</button></div><div id="bridge-result" role="status" aria-live="polite"></div><p class="form-error" id="bridge-error" role="alert" hidden></p></div></dialog>
+  <!-- 连接 Unity 对话框 -->
+  <dialog class="dialog" id="bridge-dialog" aria-labelledby="bridge-title">
+    <div class="dialog-head">
+      <div><div class="section-kicker">Unity 桥接</div><h2 id="bridge-title">连接 Unity 工程</h2></div>
+      <button class="icon-button" type="button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dialog-body stack-form">
+      <p class="field-note">组件安装到 <code>Packages/com.boothlens.bridge</code>；不改商品素材或 <code>Packages/manifest.json</code>。安装前请退出 Play Mode，等待当前编译及导入结束。</p>
+      <label for="bridge-project-list">正在运行的工程</label>
+      <select id="bridge-project-list"><option value="">正在发现工程…</option></select>
+      <p class="field-note" id="bridge-discovery-message"></p>
+      <label for="bridge-project-path">Unity 工程根目录</label>
+      <div class="row-actions">
+        <input id="bridge-project-path" class="row-main" placeholder="包含 Assets、Packages 和 ProjectSettings 的目录">
+        <button type="button" class="button subtle" id="bridge-browse">选择工程文件夹</button>
+      </div>
+      <div class="row-actions dialog-action-row">
+        <button type="button" class="button subtle" id="bridge-inspect">检查状态</button>
+        <button type="button" class="button primary" id="bridge-install" disabled>安装连接组件</button>
+        <button type="button" class="button subtle" id="bridge-uninstall" disabled>卸载组件</button>
+      </div>
+      <div id="bridge-result" role="status" aria-live="polite"></div>
+      <p class="form-error" id="bridge-error" role="alert" hidden></p>
+    </div>
+  </dialog>
 
-  <dialog class="dialog" id="categories-dialog" aria-labelledby="categories-title"><div class="dialog-head"><h2 id="categories-title">管理分类</h2><button class="icon-button" type="button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="dialog-body"><p class="field-note">移除仅影响资源库显示：该分类及子分类资源归入“未分类”。不删除磁盘文件夹，不解除商品绑定。可随时恢复。</p><div id="category-management" aria-live="polite"></div></div></dialog>
-
-  <dialog class="dialog" id="add-dialog" aria-labelledby="add-title">
-    <div class="dialog-head"><div><div class="section-kicker">资源库</div><h2 id="add-title">添加资源</h2></div><button type="button" class="icon-button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <!-- 管理分类对话框 -->
+  <dialog class="dialog" id="categories-dialog" aria-labelledby="categories-title">
+    <div class="dialog-head">
+      <div><div class="section-kicker">分类视图</div><h2 id="categories-title">管理分类</h2></div>
+      <button class="icon-button" type="button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
     <div class="dialog-body">
-      <div class="segments" aria-label="添加方式"><button type="button" data-add-mode="booth" aria-pressed="true">BOOTH 商品</button><button type="button" data-add-mode="custom" aria-pressed="false">手动建档</button></div>
+      <p class="field-note">移除仅影响资源库显示：该分类及子分类资源归入“未分类”。不删除磁盘文件夹，不解除商品绑定。可随时恢复。</p>
+      <div id="category-management" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- 添加资源对话框 -->
+  <dialog class="dialog" id="add-dialog" aria-labelledby="add-title">
+    <div class="dialog-head">
+      <div><div class="section-kicker">资源库</div><h2 id="add-title">添加资源</h2></div>
+      <button type="button" class="icon-button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div class="segments" aria-label="添加方式">
+        <button type="button" data-add-mode="booth" aria-pressed="true">BOOTH 商品</button>
+        <button type="button" data-add-mode="custom" aria-pressed="false">手动建档</button>
+      </div>
       <form id="add-form" class="stack-form">
-        <label for="add-input">商品 ID 或 BOOTH 链接</label><input id="add-input" type="text" placeholder="例如 8962830 或 https://booth.pm/ja/items/8962830" required autocomplete="off" spellcheck="false">
+        <label for="add-input">商品 ID 或 BOOTH 链接</label>
+        <input id="add-input" type="text" placeholder="例如 8962830 或 https://booth.pm/ja/items/8962830" required autocomplete="off" spellcheck="false">
         <p class="field-note">保存后可在本地文件中将素材与商品绑定。</p>
-        <p class="form-error" role="alert" hidden></p><div class="form-actions"><button type="submit" class="button primary">保存商品</button></div>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="form-actions"><button type="submit" class="button primary">保存商品</button></div>
       </form>
       <form id="custom-form" class="stack-form" hidden>
-        <label for="custom-title">资源名称</label><input id="custom-title" type="text" placeholder="例如 自制表情包" required autocomplete="off">
-        <label for="custom-source">来源链接 <span>选填</span></label><input id="custom-source" type="url" placeholder="https://…" autocomplete="off" spellcheck="false">
-        <label for="custom-image">本地封面 <span>选填</span></label><input id="custom-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif">
-        <p class="form-error" role="alert" hidden></p><div class="form-actions"><button type="submit" class="button primary">保存资源</button></div>
+        <label for="custom-title">资源名称</label>
+        <input id="custom-title" type="text" placeholder="例如 自制表情包" required autocomplete="off">
+        <label for="custom-source">来源链接 <span>选填</span></label>
+        <input id="custom-source" type="url" placeholder="https://…" autocomplete="off" spellcheck="false">
+        <label for="custom-image">本地封面 <span>选填</span></label>
+        <input id="custom-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif">
+        <p class="form-error" role="alert" hidden></p>
+        <div class="form-actions"><button type="submit" class="button primary">保存资源</button></div>
       </form>
     </div>
   </dialog>
 
+  <!-- 资源详情对话框 -->
   <dialog class="dialog detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
-    <div class="dialog-head"><div><div class="section-kicker">资源详情</div><h2 id="detail-title">资源详情</h2></div><button type="button" class="icon-button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="dialog-head">
+      <div><div class="section-kicker">资源详情</div><h2 id="detail-title">资源详情</h2></div>
+      <button type="button" class="icon-button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
     <div class="dialog-body" id="detail-body" aria-live="polite"></div>
   </dialog>
 
+  <!-- 绑定资源对话框 -->
   <dialog class="dialog" id="bind-dialog" aria-labelledby="bind-title">
-    <div class="dialog-head"><div><div class="section-kicker">本地文件</div><h2 id="bind-title">绑定资源</h2></div><button type="button" class="icon-button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="dialog-head">
+      <div><div class="section-kicker">本地文件</div><h2 id="bind-title">绑定资源</h2></div>
+      <button type="button" class="icon-button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
     <div class="dialog-body">
-      <p class="dialog-description">把以下文件关联到一条资源记录。</p><p class="path-box" id="bind-path"></p>
+      <p class="dialog-description">把以下文件关联到一条资源记录。</p>
+      <p class="path-box" id="bind-path"></p>
       <form id="bind-form" class="stack-form">
-        <label for="bind-input">资源 ID 或 BOOTH 链接</label><input id="bind-input" type="text" placeholder="输入 BOOTH ID、链接或手动资源的负数 ID" required autocomplete="off" spellcheck="false">
+        <label for="bind-input">资源 ID 或 BOOTH 链接</label>
+        <input id="bind-input" type="text" placeholder="输入 BOOTH ID、链接或手动资源的负数 ID" required autocomplete="off" spellcheck="false">
         <p class="field-note">可从资源详情查看已有资源的 ID。</p>
-        <p class="form-error" role="alert" hidden></p><div class="form-actions"><button type="submit" class="button primary">确认绑定</button></div>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="form-actions"><button type="submit" class="button primary">确认绑定</button></div>
       </form>
     </div>
   </dialog>
 
+  <!-- 导入对话框 -->
   <dialog class="dialog" id="import-dialog" aria-labelledby="import-title">
-    <div class="dialog-head"><div><div class="section-kicker">Unity</div><h2 id="import-title">导入文件</h2></div><button type="button" class="icon-button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="dialog-head">
+      <div><div class="section-kicker">Unity</div><h2 id="import-title">导入文件</h2></div>
+      <button type="button" class="icon-button" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
     <div class="dialog-body">
-      <p class="dialog-description" id="import-description">仅导入下方已选择的包文件，不批量复制容器里的说明、PSD 或贴图。导入记录中会显示结果。</p><p class="path-box" id="import-path"></p>
+      <p class="dialog-description" id="import-description">仅导入下方已选择的包文件，不批量复制容器里的说明、PSD 或贴图。导入记录中会显示结果。</p>
+      <p class="path-box" id="import-path"></p>
       <form id="import-form" class="stack-form">
-        <div class="project-heading"><label for="import-project">已打开的 Unity 工程</label><div class="row-actions"><button type="button" class="button subtle" data-bridge-manage>一键连接 Unity</button><button type="button" class="button subtle" id="import-project-refresh">刷新工程列表</button></div></div>
+        <div class="project-heading">
+          <label for="import-project">已打开的 Unity 工程</label>
+          <div class="row-actions">
+            <button type="button" class="button subtle" data-bridge-manage>一键连接 Unity</button>
+            <button type="button" class="button subtle" id="import-project-refresh">刷新工程列表</button>
+          </div>
+        </div>
         <select id="import-project" required disabled><option value="">正在确认 Editor 心跳…</option></select>
         <div id="import-target" class="import-target" role="status" aria-live="polite">正在读取已打开的工程…</div>
         <p id="import-project-message" class="field-note" role="status"></p>
-        <div id="import-bridge-help" class="bridge-help" hidden><p>点击“一键连接 Unity”，选择目标工程安装连接组件，等待 Unity 编译后刷新。</p><div class="row-actions"><a class="button subtle" href="/unity/BoothRelay.cs" download="BoothRelay.cs">下载桥接脚本</a><a class="button subtle" href="/unity/BoothRelay.zip" download="BoothRelay.zip">下载 ZIP</a><a class="button subtle" href="https://github.com/SesaliaDarper/BoothLens/releases/latest/download/BoothRelay.cs" target="_blank" rel="noopener noreferrer">GitHub 备用下载</a></div><p class="bridge-download-status field-note" role="status" hidden></p><p class="field-note">脚本位置：<code>Assets/Editor/BoothRelay.cs</code></p></div>
-        <label for="import-mode">导入方式</label><select id="import-mode"><option value="auto">自动选择</option></select>
-        <p class="form-error" role="alert" hidden></p><div class="form-actions"><button type="submit" class="button primary" id="import-submit" disabled>导入到所选 Editor</button></div>
+        <div id="import-bridge-help" class="bridge-help" hidden>
+          <p>点击“一键连接 Unity”，选择目标工程安装连接组件，等待 Unity 编译后刷新。</p>
+          <div class="row-actions">
+            <a class="button subtle" href="/unity/BoothRelay.cs" download="BoothRelay.cs">下载桥接脚本</a>
+            <a class="button subtle" href="/unity/BoothRelay.zip" download="BoothRelay.zip">下载 ZIP</a>
+            <a class="button subtle" href="https://github.com/SesaliaDarper/BoothLens/releases/latest/download/BoothRelay.cs" target="_blank" rel="noopener noreferrer">GitHub 备用下载</a>
+          </div>
+          <p class="bridge-download-status field-note" role="status" hidden></p>
+          <p class="field-note">脚本位置：<code>Assets/Editor/BoothRelay.cs</code></p>
+        </div>
+        <label for="import-mode">导入方式</label>
+        <select id="import-mode"><option value="auto">自动选择</option></select>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="form-actions"><button type="submit" class="button primary" id="import-submit" disabled>导入到所选 Editor</button></div>
       </form>
     </div>
   </dialog>

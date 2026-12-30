@@ -138,10 +138,10 @@ internal sealed class LauncherWindow : Form
     void ApplyDesktopTheme(bool dark)
     {
         desktopDark = dark;
-        var background = dark ? Color.FromArgb(26, 29, 44) : Color.FromArgb(250, 249, 255);
-        var foreground = dark ? Color.FromArgb(225, 227, 244) : Color.FromArgb(53, 49, 83);
-        var selected = dark ? Color.FromArgb(55, 48, 86) : Color.FromArgb(234, 229, 255);
-        var border = dark ? Color.FromArgb(52, 57, 78) : Color.FromArgb(228, 224, 241);
+        var background = dark ? Color.FromArgb(15, 18, 27) : Color.FromArgb(251, 252, 254);
+        var foreground = dark ? Color.FromArgb(238, 241, 250) : Color.FromArgb(20, 24, 39);
+        var selected = dark ? Color.FromArgb(38, 33, 69) : Color.FromArgb(240, 237, 254);
+        var border = dark ? Color.FromArgb(36, 41, 56) : Color.FromArgb(228, 231, 241);
         desktopBar.BackColor = background; desktopBar.ForeColor = foreground;
         desktopBar.Renderer = new DesktopBarRenderer(background, foreground, selected, border);
         foreach (ToolStripItem item in desktopBar.Items)

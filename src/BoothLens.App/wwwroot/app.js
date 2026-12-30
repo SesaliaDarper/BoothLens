@@ -13,6 +13,15 @@ const titles = { library: '资源库', files: '扫描整理', catalog: '已保�
 document.documentElement.dataset.uiVersion = 'category-sidebar-v1';
 const statusNames = { bound: '已绑定', auto: '已匹配', manual: '手动绑定', confirmed: '已确认', review: '待确认', unknown: '未匹配', failed: '识别失败', error: '识别失败', running: '识别中', pending: '待识别', ignored: '已忽略' };
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+function svgIcon(id, cls = 'icon') {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  svg.setAttribute('class', cls);
+  svg.setAttribute('aria-hidden', 'true');
+  use.setAttribute('href', id);
+  svg.append(use);
+  return svg;
+}
 function button(text, fn, cls = 'button subtle') { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', () => Promise.resolve().then(fn).catch(noticeError)); return b; }
 function notice(text, bad = false) { const n = el('div', 'notice' + (bad ? ' error' : ''), text); $('#notices').append(n); setTimeout(() => n.remove(), 7000); }
 function noticeError(e) { notice(e.message || String(e), true); }
@@ -47,8 +56,20 @@ function empty(target, text) {
 }
 function errorPanel(target, error, retry) { const box = el('div', 'empty'); box.append(el('p', 'error', error.message || String(error)), button('重试加载', retry)); target.replaceChildren(box); }
 function isBound(f) { return f.itemId != null && Number(f.itemId) !== 0 && !['review', 'unknown'].includes(f.status); }
+function coverKind(resource) {
+  const kind = String(resource?.kind || '').toLowerCase();
+  const path = String(resource?.path || resource?.name || '').toLowerCase();
+  if (kind === 'unitypackage' || /\.unitypackage$/i.test(path)) return { key: 'unitypackage', icon: '#i-cube', tag: 'UNITY' };
+  if (['archive', 'zip', '7z', 'rar', 'package'].includes(kind) || /\.(zip|7z|rar|tar|tgz|gz)$/i.test(path)) return { key: 'archive', icon: '#i-archive', tag: 'ARCHIVE' };
+  return { key: 'folder', icon: '#i-folder', tag: 'FOLDER' };
+}
 function cover(item, allowed = true, resource = item) {
-  const n = el('div', 'cover'); n.append(el('span', 'cover-placeholder', '◇'));
+  const n = el('div', 'cover');
+  const meta = coverKind(resource);
+  n.dataset.kind = meta.key;
+  const placeholder = el('div', 'cover-placeholder');
+  placeholder.append(svgIcon(meta.icon), el('span', 'cover-placeholder-tag', meta.tag));
+  n.append(placeholder);
   const id = item.id ?? item.itemId ?? resource.itemId;
   const remote = allowed && id != null && (Number(id) > 0 || item.thumb || resource.thumb) ? `/img/${encodeURIComponent(id)}` : '';
   // BOOTH 商品封面最高优先级；只有未绑定/未找到商品时才显示本地配图。
@@ -171,7 +192,7 @@ function isContainer(f) {
   return ['folder', 'directory', 'dir', 'archive', 'zip', '7z', 'rar', 'unitypackage', 'container', 'package'].includes(kind) || /\.(unitypackage|zip|7z|rar|tar|tgz|gz)$/i.test(f.path || f.name || '');
 }
 function categoryOf(f) { return (Array.isArray(f.category) ? f.category.join('/') : String(f.category || '未分类')).split(/[\\/]+/).map(part => part.trim()).filter(Boolean).join(' / '); }
-function statusBadge(f) { const text = f.error ? '识别失败' : statusNames[f.status] || statusNames[f.recognitionState] || (isBound(f) ? '已绑定' : '未匹配'); return el('span', `badge ${f.error ? 'bad' : isBound(f) ? 'good' : 'warn'}`, text); }
+function statusBadge(f) { const text = f.error ? '识别失败' : statusNames[f.status] || statusNames[f.recognitionState] || (isBound(f) ? '已绑定' : '未匹配'); return el('span', `badge status-dot-badge ${f.error ? 'bad' : isBound(f) ? 'good' : 'warn'}`, text); }
 async function fetchResources(config, force) {
   const key = JSON.stringify([config.query, config.status]);
   if (force) state.cache.delete(key);
@@ -242,7 +263,7 @@ function renderCategories(view, categories, all) {
     const b = button('', async () => { config.category = value; config.page = 1; await loadResources(view); }, 'category-chip');
     b.dataset.category = value; b.title = value || '全部分类'; b.setAttribute('aria-label', `${value || name} · ${count} 个资源`); b.setAttribute('aria-pressed', String(config.category === value));
     if (config.category === value) b.setAttribute('aria-current', 'true');
-    const icon = el('span', 'category-folder', value ? '▱' : '▦'); icon.setAttribute('aria-hidden', 'true');
+    const icon = el('span', 'category-folder'); icon.append(svgIcon(value ? '#i-folder' : '#i-library'));
     b.append(icon, el('span', 'category-name', name), el('span', 'category-count', String(count))); return b;
   }
   root.append(select('全部分类', '', all.length));
@@ -254,7 +275,7 @@ function renderCategories(view, categories, all) {
       if (query && !path.toLocaleLowerCase().includes(query) && !categories.some(c => c.startsWith(path + ' / ') && c.toLocaleLowerCase().includes(query))) continue;
       const li = el('li', 'category-node'), row = el('div', 'category-tree-row'); row.style.setProperty('--category-depth', Math.min(depth, 5));
       const hasChildren = children.has(path), open = query || config.category.startsWith(path + ' / ') || !categoryCollapsed[view].has(path);
-      if (hasChildren) { const toggle = button(open ? '▾' : '▸', () => { if (open) categoryCollapsed[view].add(path); else categoryCollapsed[view].delete(path); renderCategories(view, categories, all); const next = [...root.querySelectorAll('.category-expand')].find(x => x.dataset.path === path); next?.focus({ preventScroll: true }); }, 'category-expand'); toggle.dataset.path = path; toggle.setAttribute('aria-label', `${open ? '收起' : '展开'}${path}`); toggle.setAttribute('aria-expanded', String(!!open)); if (query || config.category.startsWith(path + ' / ')) { toggle.disabled = true; toggle.title = '搜索或选中子分类时保持展开'; } row.append(toggle); }
+      if (hasChildren) { const toggle = button('', () => { if (open) categoryCollapsed[view].add(path); else categoryCollapsed[view].delete(path); renderCategories(view, categories, all); const next = [...root.querySelectorAll('.category-expand')].find(x => x.dataset.path === path); next?.focus({ preventScroll: true }); }, 'category-expand'); toggle.append(svgIcon('#i-right')); toggle.dataset.path = path; toggle.setAttribute('aria-label', `${open ? '收起' : '展开'}${path}`); toggle.setAttribute('aria-expanded', String(!!open)); if (query || config.category.startsWith(path + ' / ')) { toggle.disabled = true; toggle.title = '搜索或选中子分类时保持展开'; } row.append(toggle); }
       else row.append(el('span', 'category-expand-placeholder'));
       row.append(select(path.split(' / ').at(-1), path, counts.get(path) || 0)); li.append(row); if (hasChildren && open) li.append(branch(path, depth + 1)); list.append(li);
     }
@@ -273,12 +294,21 @@ for (const view of ['library', 'files']) {
 function resourceCard(f, view) {
   const card = el('article', 'card resource-card');
   const open = button('', () => resourceDetail(f), 'resource-open'); open.setAttribute('aria-label', `查看资源：${f.name || f.path}`);
-  const body = el('div', 'card-body'); body.append(el('div', 'category-breadcrumb', categoryOf(f)), el('div', 'card-title', f.name || f.path), el('div', 'card-meta', isBound(f) ? f.title || `BOOTH ${f.itemId}` : '尚未绑定商品'));
-  const meta = el('div', 'resource-status'); meta.append(statusBadge(f), el('span', 'secondary', `${f.kind || '容器'} · ${f.members?.length || 0} 个成员`)); body.append(meta);
+  const body = el('div', 'card-body');
+  body.append(el('div', 'category-breadcrumb', categoryOf(f)), el('div', 'card-title', f.name || f.path), el('div', 'card-meta', isBound(f) ? f.title || `BOOTH ${f.itemId}` : '尚未绑定商品'));
   if (f.aliases?.length) body.append(el('div', 'secondary', `${f.aliases.length} 处关联存储`));
   if (f.error) body.append(el('p', 'error card-error', f.error));
   open.append(cover(f, isBound(f)), body); card.append(open);
-  card.append(button('打开所在位置', () => revealResource(f.path), 'button subtle card-reveal'));
+  const footer = el('div', 'card-footer');
+  const meta = el('div', 'resource-status');
+  const memberCount = f.members?.length || 0;
+  meta.append(statusBadge(f), el('span', 'secondary', memberCount ? `${f.kind || '容器'} · ${memberCount}` : (f.kind || '容器')));
+  const reveal = button('', () => revealResource(f.path), 'card-reveal-icon');
+  reveal.title = '打开所在位置';
+  reveal.setAttribute('aria-label', '打开所在位置');
+  reveal.append(svgIcon('#i-folder-open'));
+  footer.append(meta, reveal);
+  card.append(footer);
   if (f.error || ['failed', 'error'].includes(f.recognitionState)) card.append(button('清除候选以备重查', () => retryResource(f), 'button subtle card-retry'));
   return card;
 }
@@ -537,7 +567,7 @@ async function startScan() {
   $('#scan-result').hidden = false; $('#scan-result').textContent = '扫描任务已提交。在线请求会节流，页面可继续使用；名称候选等待手动确认。';
   schedulePoll(); await checkScan();
 }
-async function loadJobs() { const target = $('#jobs-results'); try { const jobs = await api('/api/jobs'); target.replaceChildren(); if (!jobs.length) { empty(target, '还没有导入记录。'); return; } const list = el('div', 'list'); for (const job of jobs) { const row = el('div', 'row'), main = el('div', 'row-main'); main.append(el('strong', '', `#${job.id} · ${job.title || job.localPath || ''}`), el('p', job.state === 'failed' ? 'error' : '', job.message || ''), el('p', 'path', job.targetPath || '')); row.append(main, el('span', 'badge', job.state)); list.append(row); } target.append(list); } catch (e) { errorPanel(target, e, loadJobs); } }
+async function loadJobs() { const target = $('#jobs-results'); try { const jobs = await api('/api/jobs'); target.replaceChildren(); if (!jobs.length) { empty(target, '还没有导入记录。'); return; } const list = el('div', 'list'); for (const job of jobs) { const row = el('div', 'row'), main = el('div', 'row-main'); main.append(el('strong', '', `#${job.id} · ${job.title || job.localPath || ''}`), el('p', job.state === 'failed' ? 'error' : 'secondary', job.message || ''), el('p', 'path', job.targetPath || '')); const s = String(job.state || '').toLowerCase(); const tone = /done|succeed|complete|ok/.test(s) ? 'good' : /fail|error|cancel/.test(s) ? 'bad' : /pend|wait|queue|run/.test(s) ? 'warn' : ''; row.append(main, el('span', `badge status-dot-badge ${tone}`, job.state)); list.append(row); } target.append(list); } catch (e) { errorPanel(target, e, loadJobs); } }
 async function loadSettings() { const s = await api('/api/settings'); $('#settings-status').textContent = s.hasCookie ? '已设置本次会话 Cookie。' : '未设置 Cookie，公共商品通常无需登录。'; }
 function onForm(selector, fn) { const form = $(selector); form.addEventListener('submit', async e => { e.preventDefault(); const error = $('.form-error', form); if (error) error.hidden = true; const submit = $('[type=submit]', form); submit.disabled = true; try { await fn(form); } catch (ex) { if (error) { error.textContent = ex.message; error.hidden = false; } else noticeError(ex); } finally { if (selector === '#import-form') updateImportTarget(); else if (selector === '#structure-form') updateStructureControls(); else submit.disabled = selector === '#scan-form' && state.scan?.state === 'running'; } }); }
 $$('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
@@ -583,6 +613,16 @@ onForm('#discover-form', async () => { const target = $('#discover-results'); em
 $('#refresh-jobs').addEventListener('click', () => loadJobs().catch(noticeError));
 window.addEventListener('hashchange', () => show(location.hash.slice(1)).catch(noticeError));
 document.addEventListener('keydown', e => { if (e.key === '/' && !e.target.matches('input,textarea,select')) { e.preventDefault(); const input = $(`#${state.view}-query`); if (input) input.focus(); } });
+const densityKey = 'boothlens.density';
+function applyDensity(value) {
+  const mode = value === 'compact' ? 'compact' : 'comfortable';
+  document.documentElement.dataset.density = mode;
+  try { localStorage.setItem(densityKey, mode); } catch {}
+  $$('.density-btn').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.density === mode)));
+}
+try { applyDensity(localStorage.getItem(densityKey) || 'comfortable'); } catch { applyDensity('comfortable'); }
+$$('.density-btn').forEach(btn => btn.addEventListener('click', () => applyDensity(btn.dataset.density)));
+
 show(location.hash.slice(1) || 'library').catch(noticeError);
 loadRoots().then(checkScan).catch(noticeError); // Read roots/status only: opening BoothLens never starts a scan.
 setInterval(() => { if (state.view === 'jobs' && !document.hidden) loadJobs().catch(() => {}); }, 4000);
